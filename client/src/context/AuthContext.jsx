@@ -75,6 +75,7 @@ export const AuthProvider = ({ children }) => {
         } finally {
             localStorage.removeItem("user");
             setUser(null);
+            location.reload();
         }
     };
 
