@@ -89,7 +89,7 @@ const loginPage = async (req, res) => {
 
         const user = await User.findOne({
             email: email.trim().toLowerCase()
-        });
+        }).select("-password");
 
         if (!user) {
             return res.status(401).json({
@@ -131,12 +131,7 @@ const loginPage = async (req, res) => {
         return res.status(200).json({
             success: true,
             message: "Login successful",
-            data: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                role: user.role
-            }
+            data: user
         });
 
     } catch (error) {
