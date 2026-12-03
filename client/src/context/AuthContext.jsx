@@ -53,10 +53,18 @@ export const AuthProvider = ({ children }) => {
    const login = async (credentials) => {
     const response = await loginUser(credentials);
 
-    console.log("Full API Response:", response);
-    console.log("Response Data:", response.data);
+    console.log("Login Response:", response.data);
 
-    return response.data;
+    const userData = response.data.user;
+
+    if (!userData || !userData.role) {
+        throw new Error("Invalid login response");
+    }
+
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
+
+    return userData;
 };
 
     const register = async (userData) => {
