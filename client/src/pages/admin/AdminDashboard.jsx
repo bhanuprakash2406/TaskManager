@@ -12,22 +12,30 @@ function AdminDashboard() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        const loadDashboard = async () => {
-            try {
-                const data = await getAdminDashboard();
-                setDashboard(data);
-            } catch (error) {
-                setError(
-                    error.response?.data?.message ||
-                    "Unable to load admin dashboard"
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
+    if (!user) return;
 
-        loadDashboard();
-    }, []);
+    const loadDashboard = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const data = await getAdminDashboard();
+            setDashboard(data);
+
+        } catch (error) {
+            console.error("Admin Dashboard Error:", error.response?.data || error);
+
+            setError(
+                error.response?.data?.message ||
+                "Unable to load admin dashboard"
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    loadDashboard();
+}, [user]);
 
     if (loading) {
         return <div className="admin-loading">Loading dashboard...</div>;
