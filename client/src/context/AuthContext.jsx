@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
     const response = await loginUser(credentials);
 
     const userData = response.data;
-
+    console.log(userData)
     if (!userData || !userData.role) {
       throw new Error("User role not found in login response");
     }
