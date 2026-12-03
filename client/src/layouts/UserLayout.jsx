@@ -18,7 +18,7 @@ const UserLayout = () => {
 
             <aside className="sidebar">
                 <div className="logo">
-                    <h2>TaskFlow<span>.</span></h2>
+                    <h2>TaskManager<span>.</span></h2>
                 </div>
 
                 <nav>
