@@ -76,6 +76,7 @@ const registerPage = async (req, res) => {
 
 
 // LOGIN PAGE
+
 const loginPage = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -89,7 +90,7 @@ const loginPage = async (req, res) => {
 
         const user = await User.findOne({
             email: email.trim().toLowerCase()
-        }).select("-password");
+        }).select("+password");
 
         if (!user) {
             return res.status(401).json({
@@ -131,16 +132,20 @@ const loginPage = async (req, res) => {
         return res.status(200).json({
             success: true,
             message: "Login successful",
-            data: user
+            data: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
         });
 
     } catch (error) {
         console.error("Login error:", error);
 
         return res.status(500).json({
-    success: false,
-    message: "Login failed. Please try again."
-});
+            success: false,
+            message: "Login failed. Please try again."
         });
     }
 };
