@@ -47,15 +47,16 @@ export const AuthProvider = ({ children }) => {
     const response = await loginUser(credentials);
 
     const userData = response.data;
+
     if (!userData || !userData.role) {
-      throw new Error("User role not found in login response");
+        throw new Error("Invalid login response");
     }
 
     localStorage.setItem("user", JSON.stringify(userData));
     setUser(userData);
 
     return userData;
-  };
+};
 
   const register = async (userData) => {
     return await registerUser(userData);
