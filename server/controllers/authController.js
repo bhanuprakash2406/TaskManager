@@ -137,8 +137,10 @@ const loginPage = async (req, res) => {
     } catch (error) {
         console.error("Login error:", error);
 
-        return res.status(500).render("pages/login", {
-            error: "Something went wrong. Please try again."
+        return res.status(500).json({
+    success: false,
+    message: "Login failed. Please try again."
+});
         });
     }
 };
