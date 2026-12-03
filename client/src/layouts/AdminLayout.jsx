@@ -16,7 +16,7 @@ function AdminLayout() {
         <div className="admin-layout">
             <aside className="admin-sidebar">
                 <div className="admin-logo">
-                    <h2>TaskFlow</h2>
+                    <h2>TaskManager</h2>
                     <span>Admin Panel</span>
                 </div>
 
