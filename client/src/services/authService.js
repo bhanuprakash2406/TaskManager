@@ -11,6 +11,7 @@ export const registerUser = async (userData) => {
 };
 
 export const loginUser = async (credentials) => {
+    console.log(credentials)
     const response = await api.post(
         "/auth/login",
         credentials
