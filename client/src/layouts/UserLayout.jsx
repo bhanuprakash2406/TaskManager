@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import "../style/user-layout.css";
 
 const UserLayout = () => {
     const { user, logout } = useAuth();
