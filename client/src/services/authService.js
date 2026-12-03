@@ -10,10 +10,10 @@ export const registerUser = async (userData) => {
     return response.data;
 };
 
-export const loginUser = async (userData) => {
+export const loginUser = async (credentials) => {
     const response = await api.post(
         "/auth/login",
-        userData
+        credentials
     );
 
     return response.data;
