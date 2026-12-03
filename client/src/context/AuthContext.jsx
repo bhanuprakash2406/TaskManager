@@ -1,3 +1,4 @@
+
 import {
     createContext,
     useContext,
@@ -17,30 +18,51 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const getUser = Boolean(JSON.parse(localStorage.getItem("user")))
+
     useEffect(() => {
         const checkAuth = async () => {
             try {
+                const storedUser = localStorage.getItem("user");
+
+                if (!storedUser || storedUser === "undefined") {
+                    setUser(null);
+                    return;
+                }
+
+                const parsedUser = JSON.parse(storedUser);
+
+                if (!parsedUser) {
+                    setUser(null);
+                    return;
+                }
+
                 const response = await getCurrentUser();
                 setUser(response.data);
 
             } catch (error) {
+                localStorage.removeItem("user");
                 setUser(null);
             } finally {
                 setLoading(false);
             }
         };
-        if (getUser) {
-            checkAuth();
-        }
+
+        checkAuth();
     }, []);
 
     const login = async (credentials) => {
         const response = await loginUser(credentials);
 
-        setUser(response.data);
+        const userData = response.data;
 
-        return response.data;
+        if (!userData || !userData.role) {
+            throw new Error("Invalid login response");
+        }
+
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
+
+        return userData;
     };
 
     const register = async (userData) => {
@@ -50,12 +72,14 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         try {
             await logoutUser();
-            localStorage.removeItem("user")
         } finally {
+            localStorage.removeItem("user");
             setUser(null);
         }
     };
+
     const updateUser = (updatedUser) => {
+        localStorage.setItem("user", JSON.stringify(updatedUser));
         setUser(updatedUser);
     };
 
