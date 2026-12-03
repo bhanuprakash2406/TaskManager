@@ -1,103 +1,98 @@
-
 import {
-    createContext,
-    useContext,
-    useEffect,
-    useState
+  createContext,
+  useContext,
+  useEffect,
+  useState
 } from "react";
 
 import {
-    loginUser,
-    logoutUser,
-    registerUser,
-    getCurrentUser
+  loginUser,
+  logoutUser,
+  registerUser,
+  getCurrentUser
 } from "../services/authService";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const checkAuth = async () => {
-            try {
-                const storedUser = localStorage.getItem("user");
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const storedUser = localStorage.getItem("user");
 
-                if (!storedUser || storedUser === "undefined") {
-                    setUser(null);
-                    return;
-                }
-
-                JSON.parse(storedUser);
-
-                const response = await getCurrentUser();
-
-                setUser(response.user || response);
-
-            } catch (error) {
-                localStorage.removeItem("user");
-                setUser(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        checkAuth();
-    }, []);
-
-    const login = async (credentials) => {
-        const response = await loginUser(credentials);
-
-        console.log("Login API Response:", response);
-
-        const userData = response.user || response;
-
-        if (!userData || !userData.role) {
-            throw new Error("User role not found in login response");
+        if (!storedUser || storedUser === "undefined") {
+          setUser(null);
+          return;
         }
 
-        localStorage.setItem("user", JSON.stringify(userData));
-        setUser(userData);
+        const response = await getCurrentUser();
 
-        return userData;
+        setUser(response.data);
+
+      } catch (error) {
+        localStorage.removeItem("user");
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
     };
 
-    const register = async (userData) => {
-        return await registerUser(userData);
-    };
+    checkAuth();
+  }, []);
 
-    const logout = async () => {
-        try {
-            await logoutUser();
-        } finally {
-            localStorage.removeItem("user");
-            setUser(null);
-        }
-    };
+  const login = async (credentials) => {
+    const response = await loginUser(credentials);
 
-    const updateUser = (updatedUser) => {
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-        setUser(updatedUser);
-    };
+    const userData = response.data;
 
-    const value = {
-        user,
-        loading,
-        login,
-        register,
-        logout,
-        updateUser,
-        isAuthenticated: !!user
-    };
+    if (!userData || !userData.role) {
+      throw new Error("User role not found in login response");
+    }
 
-    return (
-        <AuthContext.Provider value={value}>
-            {children}
-        </AuthContext.Provider>
-    );
+    localStorage.setItem("user", JSON.stringify(userData));
+    setUser(userData);
+
+    return userData;
+  };
+
+  const register = async (userData) => {
+    return await registerUser(userData);
+  };
+
+  const logout = async () => {
+    try {
+      await logoutUser();
+    } finally {
+      localStorage.removeItem("user");
+      setUser(null);
+    }
+  };
+
+  const updateUser = (updatedUser) => {
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+  };
+
+  const value = {
+    user,
+    loading,
+    login,
+    register,
+    logout,
+    updateUser,
+    isAuthenticated: !!user
+  };
+
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => {
-    return useContext(AuthContext);
+  return useContext(AuthContext);
 };
