@@ -29,7 +29,11 @@ const Login = () => {
             setLoading(true);
 
             const user = await login(formData);
-            localStorage.setItem("user", JSON.stringify(user))
+
+            if (!user) {
+                throw new Error("User data not received");
+            }
+
             if (user.role === "admin") {
                 navigate("/admin/dashboard");
             } else {
@@ -39,6 +43,7 @@ const Login = () => {
         } catch (error) {
             setError(
                 error.response?.data?.message ||
+                error.message ||
                 "Login failed. Please try again."
             );
         } finally {
@@ -77,6 +82,7 @@ const Login = () => {
                 <button type="submit" disabled={loading}>
                     {loading ? "Logging in..." : "Login"}
                 </button>
+
                 <p>
                     Don't have an account?{" "}
                     <Link to="/register">Register</Link>
