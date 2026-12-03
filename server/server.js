@@ -45,6 +45,13 @@ app.use("/admin", adminRoutes);
 // React authentication APIs
 app.use("/auth",authRoutes)
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Server is running"
+    });
+});
+
 // Start server after database connection
 const startServer = async () => {
   try {
