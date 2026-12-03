@@ -21,20 +21,13 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const storedUser = localStorage.getItem("user");
-
-        if (!storedUser || storedUser === "undefined") {
-          setUser(null);
-          return;
-        }
-
         const response = await getCurrentUser();
 
         setUser(response.data);
 
       } catch (error) {
-        localStorage.removeItem("user");
         setUser(null);
+        localStorage.removeItem("user");
       } finally {
         setLoading(false);
       }
@@ -49,14 +42,14 @@ export const AuthProvider = ({ children }) => {
     const userData = response.data;
 
     if (!userData || !userData.role) {
-        throw new Error("Invalid login response");
+      throw new Error("Invalid login response");
     }
 
     localStorage.setItem("user", JSON.stringify(userData));
     setUser(userData);
 
     return userData;
-};
+  };
 
   const register = async (userData) => {
     return await registerUser(userData);
