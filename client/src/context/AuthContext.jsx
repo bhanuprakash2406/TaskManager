@@ -29,15 +29,11 @@ export const AuthProvider = ({ children }) => {
                     return;
                 }
 
-                const parsedUser = JSON.parse(storedUser);
-
-                if (!parsedUser) {
-                    setUser(null);
-                    return;
-                }
+                JSON.parse(storedUser);
 
                 const response = await getCurrentUser();
-                setUser(response.data);
+
+                setUser(response.user || response);
 
             } catch (error) {
                 localStorage.removeItem("user");
@@ -50,22 +46,22 @@ export const AuthProvider = ({ children }) => {
         checkAuth();
     }, []);
 
-   const login = async (credentials) => {
-    const response = await loginUser(credentials);
+    const login = async (credentials) => {
+        const response = await loginUser(credentials);
 
-    console.log("Login Response:", response.data);
+        console.log("Login API Response:", response);
 
-    const userData = response.data.user;
+        const userData = response.user || response;
 
-    if (!userData || !userData.role) {
-        throw new Error("Invalid login response");
-    }
+        if (!userData || !userData.role) {
+            throw new Error("User role not found in login response");
+        }
 
-    localStorage.setItem("user", JSON.stringify(userData));
-    setUser(userData);
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
 
-    return userData;
-};
+        return userData;
+    };
 
     const register = async (userData) => {
         return await registerUser(userData);
@@ -77,7 +73,6 @@ export const AuthProvider = ({ children }) => {
         } finally {
             localStorage.removeItem("user");
             setUser(null);
-            location.reload();
         }
     };
 
