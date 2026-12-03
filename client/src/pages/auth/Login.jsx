@@ -27,9 +27,7 @@ const Login = () => {
         try {
             setError("");
             setLoading(true);
-            console.log(formData)
             const user = await login(formData);
-            console.log(user)
             if (!user) {
                 throw new Error("User data not received");
             }
