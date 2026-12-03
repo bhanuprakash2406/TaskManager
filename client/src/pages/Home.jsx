@@ -5,7 +5,7 @@ function Home() {
     return (
         <div className="home-page">
             <nav className="home-navbar">
-                <h2>TaskFlow</h2>
+                <h2>TaskManager</h2>
 
                 <div>
                     <Link to="/login">Login</Link>
